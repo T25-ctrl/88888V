@@ -14,9 +14,6 @@ on:
           - diagnose
           - preview
 
-permissions:
-  contents: write
-
 concurrency:
   group: binance-monitor
   cancel-in-progress: false
@@ -25,9 +22,11 @@ jobs:
   monitor:
     runs-on: ubuntu-latest
     timeout-minutes: 4
+    permissions:
+      contents: write
     steps:
       - name: 读取监控程序
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - name: 检查币安公开记录
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'diagnose' }}
         run: python3 binance_alert.py --check
