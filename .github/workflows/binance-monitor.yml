@@ -47,8 +47,8 @@ jobs:
       - name: 发送一条最新操作作为测试
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'preview' }}
         env:
-          QQ_EMAIL: ${{ secrets.QQ_EMAIL }}
-          QQ_SMTP_CODE: ${{ secrets.QQ_SMTP_CODE }}
+          QQ_EMAIL: ${{ secrets.MAIL_USER }}
+          QQ_SMTP_CODE: ${{ secrets.WW_CODES }}
         run: |
           python3 - <<'PY'
           import os
@@ -67,8 +67,8 @@ jobs:
       - name: 读取币安记录并处理邮件
         if: ${{ github.event_name == 'schedule' || inputs.mode == 'test' }}
         env:
-          QQ_EMAIL: ${{ secrets.QQ_EMAIL }}
-          QQ_SMTP_CODE: ${{ secrets.QQ_SMTP_CODE }}
+          QQ_EMAIL: ${{ secrets.MAIL_USER }}
+          QQ_SMTP_CODE: ${{ secrets.WW_CODES }}
           # Only deliberate manual runs send a test email or establish a new baseline.
           MONITOR_MODE: ${{ github.event_name == 'workflow_dispatch' && 'test' || 'monitor' }}
         run: python3 github_monitor.py --mode "$MONITOR_MODE" --worktree "$RUNNER_TEMP/binance-monitor-state"

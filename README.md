@@ -30,8 +30,8 @@ python binance_alert.py --interval 60 --qq       # 正式监控，Ctrl+C 停止
 
 1. 用本仓库创建 GitHub 仓库（建议 Public：标准 runner 免费且不限分钟数）。
 2. 进入 **Settings → Secrets and variables → Actions → New repository secret**，添加：
-   - `QQ_EMAIL`：QQ 邮箱地址
-   - `QQ_SMTP_CODE`：QQ 邮箱 SMTP 授权码（不是登录密码）
+   - `MAIL_USER`：QQ 邮箱地址
+   - `WW_CODES`：QQ 邮箱 SMTP 授权码（不是登录密码）
 3. 打开 **Actions** 标签，选择「币安带单 QQ 邮箱提醒」→ **Run workflow**，模式选 `test`。
 4. 确认运行成功、邮箱收到测试邮件；首次运行会创建 `monitor-state` 分支保存基准，**不要删除该分支**。
 
