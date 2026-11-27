@@ -1,0 +1,25 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 本地运行数据（含交易记录与 sqlite 状态，不应入库）
+binance_records/
+*.sqlite3
+*.sqlite
+*.db
+
+# 凭据与本地配置（绝不能提交）
+.env
+*.env
+credentials*
+.secrets*
+token*
+*授权码*
+
+# 报告模板缺失时的临时产物
+*.log
+.DS_Store
+Thumbs.db
