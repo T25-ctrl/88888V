@@ -138,30 +138,30 @@ def request_data(path, payload=None):
         delay = retry_after_seconds(error.headers.get("Retry-After"))
         error.close()
         if status == 429 or status in {408, 500, 502, 503, 504}:
-            raise BinanceError(f"币安返回 HTTP {status}", retry_after=delay) from error
-        raise BinanceError(f"币安返回 HTTP {status}，采集已停止") from error
+            raise BinanceError(f"BN返回 HTTP {status}", retry_after=delay) from error
+        raise BinanceError(f"BN返回 HTTP {status}，采集已停止") from error
     except (URLError, TimeoutError, OSError, EOFError) as error:
-        raise BinanceError(f"连接币安失败（{error}）", retry_after=0) from error
+        raise BinanceError(f"连接BN失败（{error}）", retry_after=0) from error
     except ValueError as error:
-        raise BinanceError("币安返回了无法读取的数据，请检查网页是否可访问") from error
+        raise BinanceError("BN返回了无法读取的数据，请检查网页是否可访问") from error
 
     if not isinstance(envelope, dict):
-        raise BinanceError("币安响应格式已变化")
+        raise BinanceError("BN响应格式已变化")
     if envelope.get("success") is not True:
         code = str(envelope.get("code", "未知"))
         message = envelope.get("message") or "请检查组合链接、组合状态和记录可见性"
         delay = 5 if code == "11012005" else None
-        raise BinanceError(f"币安返回 {code}（{message}）", retry_after=delay, code=code)
+        raise BinanceError(f"BN返回 {code}（{message}）", retry_after=delay, code=code)
     data = envelope.get("data")
     if not isinstance(data, dict):
-        raise BinanceError("币安响应缺少数据")
+        raise BinanceError("BN响应缺少数据")
     return data
 
 
 def fetch_records(pid, days, *, start=None, end=None, require_complete=False):
     detail = request_data(f"/detail?portfolioId={pid}")
     if detail.get("portfolioType") != "PUBLIC" or str(detail.get("leadPortfolioId")) != pid:
-        raise BinanceError("币安未确认该 ID 对应公开合约组合，采集已停止")
+        raise BinanceError("BN未确认该 ID 对应公开合约组合，采集已停止")
 
     if end is None:
         end = time.time_ns() // 1_000_000
@@ -183,7 +183,7 @@ def fetch_records(pid, days, *, start=None, end=None, require_complete=False):
             result = request_data("/order-history", payload)
         page = result.get("list")
         if not isinstance(page, list) or any(not isinstance(row, dict) for row in page):
-            raise BinanceError("币安最新记录的格式已变化")
+            raise BinanceError("BN最新记录的格式已变化")
         yield from page
         count += len(page)
         cursor = result.get("indexValue")
@@ -194,7 +194,7 @@ def fetch_records(pid, days, *, start=None, end=None, require_complete=False):
             return
         if not isinstance(cursor, (str, int)) or str(cursor) in seen_cursors:
             if require_complete:
-                raise BinanceError("币安分页游标无效，稍后重新扫描", retry_after=60)
+                raise BinanceError("BN分页游标无效，稍后重新扫描", retry_after=60)
             logging.warning("分页游标无效或重复，本轮只保存已读取的记录")
             return
         seen_cursors.add(str(cursor))
@@ -228,7 +228,7 @@ def fetch_positions(pid, start, raw_positions):
             result = request_data("/position-history", payload)
         rows = result.get("list")
         if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
-            raise BinanceError("币安仓位历史响应格式已变化")
+            raise BinanceError("BN仓位历史响应格式已变化")
         raw_positions.extend(rows)
         total = result.get("total")
         if not rows or (isinstance(total, int) and len(raw_positions) >= total):
@@ -385,7 +385,7 @@ def recent_archived_records(directory, start, end):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="自动保存币安公开合约带单组合的「最新记录」。")
+    parser = argparse.ArgumentParser(description="自动保存BN公开合约带单组合的「最新记录」。")
     parser.add_argument(
         "portfolio", nargs="?", default=DEFAULT_PORTFOLIO, type=portfolio_id,
         help="合约带单详情页链接或数字组合 ID，默认组合",

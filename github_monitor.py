@@ -75,8 +75,8 @@ def run_cycle(db, pid, mode, send, persist):
     end = now_ms()
     records = snapshot(db, pid, end)
     if mode == "test":
-        logging.info("币安组合 %s 读取成功，本轮取得 %d 条公开记录。", pid, len(records))
-        print(send("币安带单云端提醒测试", "你已收到 GitHub Actions 云端测试邮件。后续提醒将由云端任务发出。"))
+        logging.info("BN组合 %s 读取成功，本轮取得 %d 条公开记录。", pid, len(records))
+        print(send("BN带单云端提醒测试", "你已收到 GitHub Actions 云端测试邮件。后续提醒将由云端任务发出。"))
         if state is None:
             save_snapshot(db, pid, end, records)
             persist()

@@ -1,6 +1,6 @@
-# 币安带单监控 · QQ 邮箱提醒
+# BN带单监控 · QQ 邮箱提醒
 
-监控币安公开带单组合的最新成交/仓位记录，并通过 QQ 邮箱 SMTP 推送通知。可在本机运行，也可部署到 GitHub Actions 云端定时运行。
+监控BN公开带单组合的最新成交/仓位记录，并通过 QQ 邮箱 SMTP 推送通知。可在本机运行，也可部署到 GitHub Actions 云端定时运行。
 
 > 项目仅使用 Python 标准库，无需 `pip install`。要求 Python 3.9+。
 
@@ -17,7 +17,7 @@
 ## 快速开始（本地）
 
 ```powershell
-python binance_alert.py --check                  # 验证币安接口
+python binance_alert.py --check                  # 验证BN接口
 $env:QQ_EMAIL = "你的QQ号@qq.com"
 $env:QQ_SMTP_CODE = "你的16位SMTP授权码"          # 不是 QQ 登录密码
 python binance_alert.py --test --qq              # 测试邮件
@@ -32,7 +32,7 @@ python binance_alert.py --interval 60 --qq       # 正式监控，Ctrl+C 停止
 2. 进入 **Settings → Secrets and variables → Actions → New repository secret**，添加：
    - `MAIL_USER`：QQ 邮箱地址
    - `WW_CODES`：QQ 邮箱 SMTP 授权码（不是登录密码）
-3. 打开 **Actions** 标签，选择「币安带单 QQ 邮箱提醒」→ **Run workflow**，模式选 `test`。
+3. 打开 **Actions** 标签，选择「BN带单 QQ 邮箱提醒」→ **Run workflow**，模式选 `test`。
 4. 确认运行成功、邮箱收到测试邮件；首次运行会创建 `monitor-state` 分支保存基准，**不要删除该分支**。
 
 工作流手动模式：`test`（建立基准并发测试邮件）、`diagnose`（仅检查连通性）、`preview`（发一条最新记录）。

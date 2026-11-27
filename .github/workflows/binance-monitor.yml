@@ -1,4 +1,4 @@
-name: 币安带单 QQ 邮箱提醒
+name: BN带单 QQ 邮箱提醒
 
 on:
   schedule:
@@ -27,7 +27,7 @@ jobs:
     steps:
       - name: 读取监控程序
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - name: 检查币安公开记录
+      - name: 检查BN公开记录
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'diagnose' }}
         run: python3 binance_alert.py --check
       - name: 检查 QQ 邮箱网络连接
@@ -60,10 +60,10 @@ jobs:
               raise SystemExit("最近七天没有可用的公开记录")
           details = message_text([latest], DEFAULT_PORTFOLIO)
           send = set_up_sender(True, False)
-          print(send("【测试】币安带单最新记录", "手动发送的最新公开记录。\n\n" + details))
+          print(send("【测试】BN带单最新记录", "手动发送的最新公开记录。\n\n" + details))
           print(details)
           PY
-      - name: 读取币安记录并处理邮件
+      - name: 读取BN记录并处理邮件
         if: ${{ github.event_name == 'schedule' || inputs.mode == 'test' }}
         env:
           QQ_EMAIL: ${{ secrets.MAIL_USER }}

@@ -113,7 +113,7 @@ def get_candles(symbol, interval, start, end):
             body = gzip.decompress(body)
     data = json.loads(body)
     if not isinstance(data, list):
-        raise ValueError("币安没有返回 K 线数组")
+        raise ValueError("BN没有返回 K 线数组")
     candles = []
     for row in data:
         opened = int(row[0])

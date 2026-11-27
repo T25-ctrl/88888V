@@ -198,7 +198,7 @@ def read_window(pid, start, end):
     if len(rows) < 100:
         return rows
     if end - start < 60_000:
-        raise BinanceError("短时间成交过多，币安公开记录可能达到上限", retry_after=60)
+        raise BinanceError("短时间成交过多，BN公开记录可能达到上限", retry_after=60)
     middle = (start + end) // 2
     return read_window(pid, start, middle) + read_window(pid, middle + 1, end)
 
@@ -246,7 +246,7 @@ def message_text(rows, pid):
             f"成交均价 {price if price is not None else '未公开'}｜数量 {qty if qty is not None else '未公开'}\n"
             f"{beijing_label(order_timestamp(row))}（北京时间）"
         )
-    return "\n\n".join(chunks) + "\n\n币安带单详情\n" + PROFILE + pid
+    return "\n\n".join(chunks) + "\n\nBN带单详情\n" + PROFILE + pid
 
 
 def send_pending(db, pid, send):
@@ -260,7 +260,7 @@ def send_pending(db, pid, send):
         if not pending:
             return
         rows = [json.loads(payload) for _, payload in pending]
-        name = "默认组合" if pid == DEFAULT_PORTFOLIO else "币安带单"
+        name = "默认组合" if pid == DEFAULT_PORTFOLIO else "BN带单"
         first = rows[0]
         detail = (
             f"{first.get('symbol') or '新操作'} {action_label(first)}"
@@ -275,13 +275,13 @@ def send_pending(db, pid, send):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="监控币安公开带单组合的操作记录，推送到微信或 QQ 邮箱。")
+    parser = argparse.ArgumentParser(description="监控BN公开带单组合的操作记录，推送到微信或 QQ 邮箱。")
     parser.add_argument("--portfolio", default=DEFAULT_PORTFOLIO, type=portfolio_id, help="可选的其他公开合约组合链接或 ID")
     parser.add_argument("--interval", type=int, default=60, help="检查间隔秒数，默认 60")
     parser.add_argument("--state", type=Path, default=Path(".binance_alert.sqlite3"), help="本机去重与待发消息数据库")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--check", action="store_true", help="只验证公开数据，不发消息")
-    action.add_argument("--test", action="store_true", help="只发一条测试通知，不读取币安")
+    action.add_argument("--test", action="store_true", help="只发一条测试通知，不读取BN")
     action.add_argument("--diagnose", action="store_true", help="测试微信服务的 HTTPS 连接，无需密钥")
     channel = parser.add_mutually_exclusive_group()
     channel.add_argument("--qq", action="store_true", help="只用 QQ 邮箱")
@@ -303,7 +303,7 @@ def main():
 
         send = set_up_sender(args.qq, args.qq_backup, args.pushplus)
         if args.test:
-            print(send("币安带单提醒测试", "如果你看到了这条消息，提醒渠道已连通。"))
+            print(send("BN带单提醒测试", "如果你看到了这条消息，提醒渠道已连通。"))
             return 0
 
         args.state.parent.mkdir(parents=True, exist_ok=True)
