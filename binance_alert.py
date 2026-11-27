@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Watch public operations for 熬鹰资本 and notify on each new record."""
+"""Watch public operations for the default Binance portfolio and notify on each new record."""
 
 import argparse
 import getpass
@@ -260,7 +260,7 @@ def send_pending(db, pid, send):
         if not pending:
             return
         rows = [json.loads(payload) for _, payload in pending]
-        name = "熬鹰资本" if pid == DEFAULT_PORTFOLIO else "币安带单"
+        name = "默认组合" if pid == DEFAULT_PORTFOLIO else "币安带单"
         first = rows[0]
         detail = (
             f"{first.get('symbol') or '新操作'} {action_label(first)}"
@@ -275,7 +275,7 @@ def send_pending(db, pid, send):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="监控熬鹰资本的币安公开操作记录，推送到微信或 QQ 邮箱。")
+    parser = argparse.ArgumentParser(description="监控币安公开带单组合的操作记录，推送到微信或 QQ 邮箱。")
     parser.add_argument("--portfolio", default=DEFAULT_PORTFOLIO, type=portfolio_id, help="可选的其他公开合约组合链接或 ID")
     parser.add_argument("--interval", type=int, default=60, help="检查间隔秒数，默认 60")
     parser.add_argument("--state", type=Path, default=Path(".binance_alert.sqlite3"), help="本机去重与待发消息数据库")

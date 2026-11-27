@@ -159,7 +159,7 @@ def chart_data(records, days, start, end):
 
 def write_report(path, portfolio, days, start, end, records, positions, notices):
     chart = chart_data(records, days, start, end)
-    name = "熬鹰资本" if portfolio == "5075281354358777856" else f"组合 {portfolio}"
+    name = "默认组合" if portfolio == "5075281354358777856" else f"组合 {portfolio}"
     completed = [item for item in positions if item["closed"] and item["duration"] is not None]
     durations = [item["duration"] for item in completed]
     data = {

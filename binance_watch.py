@@ -388,7 +388,7 @@ def main():
     parser = argparse.ArgumentParser(description="自动保存币安公开合约带单组合的「最新记录」。")
     parser.add_argument(
         "portfolio", nargs="?", default=DEFAULT_PORTFOLIO, type=portfolio_id,
-        help="合约带单详情页链接或数字组合 ID，默认熬鹰资本",
+        help="合约带单详情页链接或数字组合 ID，默认组合",
     )
     parser.add_argument("--once", action="store_true", help="只抓取一次")
     parser.add_argument("--interval", type=int, default=120, help="每轮间隔秒数，默认 120")
