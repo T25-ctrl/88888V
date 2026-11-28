@@ -1,6 +1,6 @@
 # BN带单 · 云端 QQ 邮箱提醒
 
-GitHub Actions 每 5 分钟计划检查一次BN公开操作记录。GitHub 繁忙时可能延迟。测试通过后，电脑关机不影响云端任务。
+GitHub Actions 每 15 分钟计划检查一次BN公开操作记录。GitHub 繁忙时可能延迟。测试通过后，电脑关机不影响云端任务。
 
 1. 在仓库 [Actions Secrets](https://github.com/T25-ctrl/88888V/settings/secrets/actions) 页面点击 **New repository secret**，为 `MAIL_USER` 填写完整 QQ 邮箱地址，再为 `WW_CODES` 填写 QQ 邮箱生成的 SMTP 授权码。两项分开保存。
 2. 在仓库 [BN带单 QQ 邮箱提醒](https://github.com/T25-ctrl/88888V/actions/workflows/binance-monitor.yml) 页面点击 **Run workflow**，保持分支为 `main`，再点击 **Run workflow** 确认。

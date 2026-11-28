@@ -12,7 +12,7 @@
 | `binance_watch.py` | 归档公开记录到 CSV / Excel |
 | `github_monitor.py` | 云端入口：在 `monitor-state` 分支保存去重状态并调用监控 |
 | `trade_report.py` | HTML 报表（依赖缺失的 `report_template.html`，暂不可用） |
-| `.github/workflows/binance-monitor.yml` | GitHub Actions 定时任务（每 5 分钟） |
+| `.github/workflows/binance-monitor.yml` | GitHub Actions 定时任务（每 15 分钟） |
 
 ## 快速开始（本地）
 

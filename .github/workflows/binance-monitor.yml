@@ -2,7 +2,7 @@ name: BN带单 QQ 邮箱提醒
 
 on:
   schedule:
-    - cron: '1,6,11,16,21,26,31,36,41,46,51,56 * * * *'
+    - cron: '1,16,31,46 * * * *'
   workflow_dispatch:
     inputs:
       mode:
